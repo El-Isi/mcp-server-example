@@ -1,0 +1,33 @@
+# Docker Compose for the MCP server example
+# Spins up PostgreSQL with persistent storage.
+#
+# Usage:
+#   docker compose up -d        # Start the database
+#   docker compose down         # Stop the database
+#   docker compose down -v      # Stop and wipe data
+#
+# The MCP server itself runs locally (via npm run dev or npm start)
+# because MCP clients (like Claude Desktop) communicate over stdio.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: mcp-server-example-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mcp
+      POSTGRES_PASSWORD: mcp_dev_password
+      POSTGRES_DB: mcp_tasks
+    ports:
+      - '5433:5432' # 5433 on host to avoid clashing with local Postgres
+    volumes:
+      - mcp_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U mcp -d mcp_tasks']
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mcp_postgres_data:
+    driver: local
