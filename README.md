@@ -20,6 +20,9 @@ setup.
 - ✅ One-command bootstrap (`bash scripts/setup.sh`)
 - ✅ MCP Inspector and Claude Desktop integration documented
 
+## Quick video demostration
+https://github.com/user-attachments/assets/f3667f63-7e5c-448a-88c8-8579ca950fa4
+
 ## Quick start
 
 ```bash
