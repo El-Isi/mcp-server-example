@@ -61,11 +61,13 @@ export async function listTasksHandler(args: {
   const formatted = tasks
     .map(
       (t) =>
-        `• [${t.status}] ${t.title} (${t.priority}) — Project: ${t.project.name}` +
+        `• [${t.status}] ${t.title} (${t.priority})\n` +
+        `  ID: ${t.id}\n` +
+        `  Project: ${t.project.name}` +
         (t.dueDate ? ` — Due: ${t.dueDate.toISOString().split('T')[0]}` : '') +
         (t.description ? `\n  ${t.description}` : '')
     )
-    .join('\n');
+    .join('\n\n');
 
   return {
     content: [
